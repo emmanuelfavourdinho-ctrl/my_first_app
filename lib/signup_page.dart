@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:my_first_app/auth_service.dart';
 import 'package:my_first_app/home_page.dart';
+import 'package:my_first_app/login_page.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -9,146 +11,236 @@ class SignupPage extends StatefulWidget {
 }
 
 class _SignupPageState extends State<SignupPage> {
+  // A "GlobalKey" is like a unique ID for our form so we can ask it to validate itself.
   final _formKey = GlobalKey<FormState>();
 
+  // Controllers are used to "control" and read the text inside the input boxes.
   final TextEditingController _usernameController = TextEditingController();
-
   final TextEditingController _emailController = TextEditingController();
-
   final TextEditingController _passwordController = TextEditingController();
-
-  final TextEditingController _confirmpasswordController =
+  final TextEditingController _confirmPasswordController =
       TextEditingController();
+
+  // These booleans track if the password should be hidden (true) or visible (false).
+  bool _isPasswordHidden = true;
+  bool _isConfirmPasswordHidden = true;
+
+  // Tracks if we are currently waiting for Firebase to respond.
+  bool _isLoading = false;
+
+  // The dispose method is called when this page is closed.
+  // We MUST clean up controllers here to save memory (prevent "memory leaks").
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Signup Page'),
+        title: const Text('Create Account'),
         centerTitle: true,
         backgroundColor: const Color.fromARGB(255, 255, 77, 101),
+        foregroundColor: Colors.white,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // username
-                  TextFormField(
-                    controller: _usernameController,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: 'Enter your username',
-                      labelText: 'Username',
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter your username';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16.0),
-                  //Email
-                  TextFormField(
-                    controller: _emailController,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: 'Enter your email',
-                      labelText: 'Email',
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
-                      }
-                      if (!value.contains('@')) {
-                        return 'Invalid email address';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16.0),
-                  // Password
-                  TextFormField(
-                    controller: _passwordController,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: 'Enter your password',
-                      labelText: 'Password',
-                    ),
-                    obscureText: true,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter your password';
-                      }
-                      return null;
-                    },
-                    if (Icons.eye_off_outlined) {
-                      obscureText = true;
-                    } else {
-                      obscureText = false;
-                    }
-                  ),
-                  const SizedBox(height: 16.0),
-                  // Confirm Password
-                  TextFormField(
-                    controller: _confirmpasswordController,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: 'Confirm your password',
-                      labelText: 'Confirm Password',
-                    ),
-                    obscureText: true,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please confirm your password';
-                      }
-                      if (value != _passwordController.text) {
-                        return 'Passwords do not match';
-                      }
-                      return null;
-                    },
+      // SingleChildScrollView prevents "Bottom Overflow" errors when the keyboard pops up.
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                "Join our Community",
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 30),
 
-                    if (Icons.eye_off_outlined) {
-                      obscureText = true;
-                    } else {
-                      obscureText = false;
-                    }
-                  ),
-                  const SizedBox(height: 10.0),
+              // Username Field
+              TextFormField(
+                controller: _usernameController,
+                decoration: const InputDecoration(
+                  labelText: 'Username',
+                  prefixIcon: Icon(Icons.person_outline),
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) => (value == null || value.isEmpty)
+                    ? 'Enter a username'
+                    : null,
+              ),
+              const SizedBox(height: 16.0),
 
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color.fromARGB(255, 255, 77, 101),
+              // Email Field
+              TextFormField(
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                  prefixIcon: Icon(Icons.email_outlined),
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) return 'Enter an email';
+                  if (!value.contains('@')) return 'Enter a valid email';
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16.0),
+
+              // Password Field
+              TextFormField(
+                controller: _passwordController,
+                // obscureText makes the text look like dots/stars
+                obscureText: _isPasswordHidden,
+                decoration: InputDecoration(
+                  labelText: 'Password',
+                  prefixIcon: const Icon(Icons.lock_outline),
+                  border: const OutlineInputBorder(),
+                  // This is the "eye" icon button
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _isPasswordHidden
+                          ? Icons.visibility_off
+                          : Icons.visibility,
                     ),
                     onPressed: () {
-                      if (_formKey.currentState?.validate() ?? false) {
-                        String username = _usernameController.text;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('Account created for $username'),
-                          ),
-                        );
-                      }
-                      Navigator.push(
+                      // setState tells Flutter: "Something changed! Redraw the screen!"
+                      setState(() {
+                        _isPasswordHidden = !_isPasswordHidden;
+                      });
+                    },
+                  ),
+                ),
+                validator: (value) => (value != null && value.length < 6)
+                    ? 'Password must be 6+ chars'
+                    : null,
+              ),
+              const SizedBox(height: 16.0),
+
+              // Confirm Password Field
+              TextFormField(
+                controller: _confirmPasswordController,
+                obscureText: _isConfirmPasswordHidden,
+                decoration: InputDecoration(
+                  labelText: 'Confirm Password',
+                  prefixIcon: const Icon(Icons.lock_reset),
+                  border: const OutlineInputBorder(),
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _isConfirmPasswordHidden
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _isConfirmPasswordHidden = !_isConfirmPasswordHidden;
+                      });
+                    },
+                  ),
+                ),
+                validator: (value) {
+                  if (value != _passwordController.text)
+                    return 'Passwords do not match';
+                  return null;
+                },
+              ),
+              const SizedBox(height: 30.0),
+
+              // Submit Button
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color.fromARGB(255, 255, 77, 101),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                // If loading, we disable the button by setting onPressed to null
+                onPressed: _isLoading
+                    ? null
+                    : () async {
+                        if (_formKey.currentState?.validate() ?? false) {
+                          setState(() => _isLoading = true);
+
+                          try {
+                            final user = await AuthService().signUp(
+                              email: _emailController.text.trim(),
+                              password: _passwordController.text.trim(),
+                              name: _usernameController.text.trim(),
+                            );
+
+                            if (user != null && mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Welcome, ${_usernameController.text}!',
+                                  ),
+                                ),
+                              );
+                              // Navigate to Home only if success
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const HomePage(),
+                                ),
+                              );
+                            }
+                          } catch (e) {
+                            if (mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Sign up failed. Try a different email.',
+                                  ),
+                                ),
+                              );
+                            }
+                          } finally {
+                            // Finally block runs no matter what (success or error)
+                            if (mounted) setState(() => _isLoading = false);
+                          }
+                        }
+                      },
+                child: _isLoading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text(
+                        'Create Account',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text("Already have an account?"),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (context) => HomePage()),
+                        MaterialPageRoute(
+                          builder: (context) => const LoginPage(),
+                        ),
                       );
                     },
-                    child: Text(
-                      'Create Account',
-                      style: TextStyle(color: Colors.white),
+                    child: const Text(
+                      'Log in',
+                      style: TextStyle(
+                        color: Color.fromARGB(255, 255, 77, 101),
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
