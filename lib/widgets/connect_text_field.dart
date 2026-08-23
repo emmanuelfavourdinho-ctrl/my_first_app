@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../theme/connect_colors.dart';
 
 /// A labeled text field following Connect's input styling.
-/// Wraps [TextField] rather than [TextFormField] — use a
-/// [Form] + validators around it where validation is needed.
+/// Built on [TextFormField] so it can be used inside a [Form] with
+/// [validator] — pass a [validator] to get inline validation errors.
 class ConnectTextField extends StatelessWidget {
   const ConnectTextField({
     super.key,
@@ -14,6 +14,7 @@ class ConnectTextField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType,
     this.suffix,
+    this.validator,
   });
 
   final String? label;
@@ -22,6 +23,7 @@ class ConnectTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final Widget? suffix;
+  final FormFieldValidator<String>? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -35,10 +37,11 @@ class ConnectTextField extends StatelessWidget {
           Text(label!, style: textTheme.labelMedium),
           const SizedBox(height: 6),
         ],
-        TextField(
+        TextFormField(
           controller: controller,
           obscureText: obscureText,
           keyboardType: keyboardType,
+          validator: validator,
           style: textTheme.bodyLarge?.copyWith(
             fontSize: 15,
             color: colors.textPrimary,

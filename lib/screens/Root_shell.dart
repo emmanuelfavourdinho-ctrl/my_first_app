@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../services/auth_service.dart';
 import '../theme/connect_colors.dart';
 import '../widgets/connect_bottom_nav.dart';
+import '../widgets/connect_button.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
 
@@ -37,11 +39,7 @@ class _RootShellState extends State<RootShell> {
         title: 'Connect',
         message: 'Your conversations will appear here.',
       ),
-      const _PlaceholderScreen(
-        icon: Icons.person_outline_rounded,
-        title: 'Profile',
-        message: 'Manage your Connect identity and settings.',
-      ),
+      const _ProfileScreen(),
     ];
 
     return Scaffold(
@@ -66,6 +64,80 @@ class _RootShellState extends State<RootShell> {
           ),
           ConnectNavItem(icon: Icons.person_outline_rounded, label: 'Profile'),
         ],
+      ),
+    );
+  }
+}
+
+/// Profile tab — minimal for now, but wired to real sign-out.
+/// AuthGate will react to the auth-state change and swap back to
+/// LoginScreen automatically once signed out.
+class _ProfileScreen extends StatefulWidget {
+  const _ProfileScreen();
+
+  @override
+  State<_ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<_ProfileScreen> {
+  final _authService = AuthService();
+  bool _signingOut = false;
+
+  Future<void> _handleSignOut() async {
+    setState(() => _signingOut = true);
+    try {
+      await _authService.signOut();
+      // No manual navigation — AuthGate swaps to LoginScreen automatically.
+    } finally {
+      if (mounted) setState(() => _signingOut = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<ConnectColors>()!;
+    final textTheme = Theme.of(context).textTheme;
+    final user = _authService.currentUser;
+
+    return Scaffold(
+      backgroundColor: colors.bgPrimary,
+      appBar: AppBar(title: const Text('Profile'), centerTitle: false),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: colors.brandPrimarySubtle,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.person_rounded,
+                color: colors.brandPrimary,
+                size: 30,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(user?.email ?? 'Signed in', style: textTheme.titleLarge),
+            const SizedBox(height: 4),
+            Text(
+              'Manage your Connect identity and settings.',
+              style: textTheme.bodyMedium?.copyWith(
+                color: colors.textSecondary,
+              ),
+            ),
+            const Spacer(),
+            ConnectButton(
+              label: 'Log out',
+              onPressed: _handleSignOut,
+              loading: _signingOut,
+              variant: ConnectButtonVariant.destructive,
+            ),
+          ],
+        ),
       ),
     );
   }

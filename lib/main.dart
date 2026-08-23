@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_first_app/screens/auth_gate.dart';
 
 import 'screens/login_screen.dart';
 import 'theme/connect_theme.dart';
@@ -23,7 +24,7 @@ class ConnectApp extends StatelessWidget {
       theme: ConnectTheme.light(),
       darkTheme: ConnectTheme.dark(),
       themeMode: ThemeMode.system,
-      home: const LoginScreen(),
+      home: const AuthGate(),
     );
   }
 }
