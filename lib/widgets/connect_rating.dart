@@ -17,14 +17,11 @@ class ConnectRating extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.star_rounded, size: 14, color: colors.accent),
+        Icon(Icons.star_rounded, size: 14, color: colors.primary),
         const SizedBox(width: 3),
         Text(
           value.toStringAsFixed(1),
-          style: textTheme.labelMedium?.copyWith(
-            color: colors.textPrimary,
-            fontSize: 12.5,
-          ),
+          style: textTheme.labelMedium?.copyWith(color: colors.textPrimary, fontSize: 12.5),
         ),
       ],
     );

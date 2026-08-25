@@ -1,104 +1,74 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'connect_colors.dart';
 
-/// Connect typography.
-///
-/// One display face used with restraint (Fraunces — warm, human,
-/// gives names and headings some personality) and one workhorse body
-/// face (Inter — excellent readability, strong numerals, wide
-/// language support for names and local place names).
+/// Connect typography. ONE workhorse face — Inter — for all UI text:
+/// clear hierarchy, comfortable line height, strong readability on
+/// small Android screens, consistent weights. The distinctive,
+/// editorial character the brand wants lives entirely in the wordmark
+/// (see ConnectWordmark, which uses Playfair Display Italic) — not in
+/// body copy, per "do not use giant text simply to look impressive."
 class ConnectTypography {
   ConnectTypography._();
 
-  /// Builds a [TextTheme] wired to Connect's type scale, with colors
-  /// resolved for the given [colors] (light or dark).
-  ///
-  /// Maps the Design Bible's tokens onto Flutter's TextTheme slots:
-  /// displayLarge/Medium, headlineSmall (headingLarge), titleLarge
-  /// (headingMedium), titleMedium (headingSmall), bodyLarge/Medium/Small,
-  /// labelLarge/Medium/Small.
   static TextTheme buildTextTheme(ConnectColors colors) {
     return TextTheme(
-      displayLarge: GoogleFonts.fraunces(
-        fontSize: 34,
-        fontWeight: FontWeight.w600,
-        height: 1.12,
-        letterSpacing: -0.2,
-        color: colors.textPrimary,
+      // display — used sparingly, large numerals/stats, hero moments.
+      displayLarge: _interStyle(
+        fontSize: 32, weight: FontWeight.w700, height: 1.15, color: colors.textPrimary,
       ),
-      displayMedium: GoogleFonts.fraunces(
-        fontSize: 26,
-        fontWeight: FontWeight.w600,
-        height: 1.16,
-        letterSpacing: -0.2,
-        color: colors.textPrimary,
+      // headingLarge
+      headlineSmall: _interStyle(
+        fontSize: 22, weight: FontWeight.w700, height: 1.25, color: colors.textPrimary,
       ),
-      headlineSmall: GoogleFonts.fraunces(
-        fontSize: 21,
-        fontWeight: FontWeight.w600,
-        height: 1.25,
-        color: colors.textPrimary,
+      // headingMedium
+      titleLarge: _interStyle(
+        fontSize: 18, weight: FontWeight.w700, height: 1.3, color: colors.textPrimary,
       ),
-      titleLarge: GoogleFonts.inter(
-        fontSize: 17,
-        fontWeight: FontWeight.w700,
-        height: 1.3,
-        color: colors.textPrimary,
+      // headingSmall
+      titleMedium: _interStyle(
+        fontSize: 15, weight: FontWeight.w600, height: 1.3, color: colors.textPrimary,
       ),
-      titleMedium: GoogleFonts.inter(
-        fontSize: 15,
-        fontWeight: FontWeight.w600,
-        height: 1.3,
-        color: colors.textPrimary,
+      // bodyLarge / bodyMedium / bodySmall
+      bodyLarge: _interStyle(
+        fontSize: 16, weight: FontWeight.w400, height: 1.5, color: colors.textPrimary,
       ),
-      bodyLarge: GoogleFonts.inter(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-        color: colors.textPrimary,
+      bodyMedium: _interStyle(
+        fontSize: 14, weight: FontWeight.w400, height: 1.5, color: colors.textPrimary,
       ),
-      bodyMedium: GoogleFonts.inter(
-        fontSize: 14,
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-        color: colors.textPrimary,
+      bodySmall: _interStyle(
+        fontSize: 13, weight: FontWeight.w400, height: 1.45, color: colors.textSecondary,
       ),
-      bodySmall: GoogleFonts.inter(
-        fontSize: 13,
-        fontWeight: FontWeight.w400,
-        height: 1.45,
-        color: colors.textSecondary,
+      // labelLarge / labelMedium
+      labelLarge: _interStyle(
+        fontSize: 14, weight: FontWeight.w600, height: 1.3, color: colors.textPrimary,
       ),
-      labelLarge: GoogleFonts.inter(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        height: 1.3,
-        color: colors.textPrimary,
+      labelMedium: _interStyle(
+        fontSize: 12.5, weight: FontWeight.w600, height: 1.3, color: colors.textSecondary,
       ),
-      labelMedium: GoogleFonts.inter(
-        fontSize: 12.5,
-        fontWeight: FontWeight.w600,
-        height: 1.3,
-        color: colors.textSecondary,
-      ),
-      labelSmall: GoogleFonts.inter(
-        fontSize: 11,
-        fontWeight: FontWeight.w600,
-        height: 1.3,
-        letterSpacing: 0.3,
-        color: colors.textSecondary,
+      // caption
+      labelSmall: _interStyle(
+        fontSize: 11, weight: FontWeight.w600, height: 1.3, letterSpacing: 0.3, color: colors.textTertiary,
       ),
     );
   }
+}
 
-  /// Caption style for tertiary metadata (distances, timestamps).
-  /// Not a default Flutter TextTheme slot, so it's exposed separately.
-  static TextStyle caption(ConnectColors colors) => GoogleFonts.inter(
-    fontSize: 12,
-    fontWeight: FontWeight.w500,
-    height: 1.4,
-    color: colors.textTertiary,
+/// Small helper so every style below is guaranteed to use the Inter
+/// family without repeating `fontFamily: 'Inter'` everywhere.
+TextStyle _interStyle({
+  required double fontSize,
+  required FontWeight weight,
+  required double height,
+  required Color color,
+  double? letterSpacing,
+}) {
+  return TextStyle(
+    fontFamily: 'Inter',
+    fontSize: fontSize,
+    fontWeight: weight,
+    height: height,
+    color: color,
+    letterSpacing: letterSpacing,
   );
 }

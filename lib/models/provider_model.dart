@@ -1,10 +1,12 @@
-/// A person offering a service or skill on Connect — a plumber,
-/// stylist, tutor, photographer, etc.
+/// Display-shape for a person on Connect — a plumber, stylist, tutor,
+/// photographer, etc. — used by the card/row widgets.
 ///
-/// Used for both "Near you" discovery cards and compact person rows
-/// in Explore and the Home "People you may need" section.
+/// This is intentionally a thin DTO decoupled from Firestore: build it
+/// from a [ConnectUserProfile] via `.toProviderModel()`, so widgets
+/// never depend on Firestore types directly.
 class ProviderModel {
   const ProviderModel({
+    required this.id,
     required this.name,
     required this.profession,
     required this.imageUrl,
@@ -15,6 +17,8 @@ class ProviderModel {
     this.availableNow = false,
   });
 
+  /// Firestore uid — used to navigate to the full ProviderProfileScreen.
+  final String id;
   final String name;
   final String profession;
   final String imageUrl;

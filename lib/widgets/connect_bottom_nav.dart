@@ -37,14 +37,14 @@ class ConnectBottomNav extends StatelessWidget {
         right: 6,
       ),
       decoration: BoxDecoration(
-        color: colors.surfacePrimary,
-        border: Border(top: BorderSide(color: colors.borderSubtle)),
+        color: colors.surface,
+        border: Border(top: BorderSide(color: colors.divider)),
       ),
       child: Row(
         children: List.generate(items.length, (i) {
           final selected = i == currentIndex;
           final item = items[i];
-          final color = selected ? colors.brandPrimary : colors.textTertiary;
+          final color = selected ? colors.primary : colors.textTertiary;
           return Expanded(
             child: GestureDetector(
               onTap: () => onTap(i),
@@ -54,13 +54,7 @@ class ConnectBottomNav extends StatelessWidget {
                 children: [
                   Icon(item.icon, size: 22, color: color),
                   const SizedBox(height: 4),
-                  Text(
-                    item.label,
-                    style: textTheme.labelSmall?.copyWith(
-                      color: color,
-                      fontSize: 10.5,
-                    ),
-                  ),
+                  Text(item.label, style: textTheme.labelSmall?.copyWith(color: color, fontSize: 10.5)),
                 ],
               ),
             ),

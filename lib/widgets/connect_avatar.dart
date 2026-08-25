@@ -85,12 +85,12 @@ class _ConnectAvatarState extends State<ConnectAvatar>
             height: widget.size,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: colors.brandPrimarySoft,
+              color: colors.mint,
               image: DecorationImage(
                 image: NetworkImage(widget.imageUrl),
                 fit: BoxFit.cover,
               ),
-              border: Border.all(color: colors.surfacePrimary, width: 2),
+              border: Border.all(color: colors.surface, width: 2),
             ),
           ),
           if (widget.availableNow)
@@ -103,7 +103,7 @@ class _ConnectAvatarState extends State<ConnectAvatar>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: colors.success,
-                  border: Border.all(color: colors.surfacePrimary, width: 2),
+                  border: Border.all(color: colors.surface, width: 2),
                 ),
               ),
             ),

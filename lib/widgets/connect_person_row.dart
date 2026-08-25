@@ -32,11 +32,7 @@ class ConnectPersonRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
-            ConnectAvatar(
-              imageUrl: provider.imageUrl,
-              size: 48,
-              availableNow: provider.availableNow,
-            ),
+            ConnectAvatar(imageUrl: provider.imageUrl, size: 48, availableNow: provider.availableNow),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -45,12 +41,7 @@ class ConnectPersonRow extends StatelessWidget {
                   Row(
                     children: [
                       Flexible(
-                        child: Text(
-                          provider.name,
-                          style: textTheme.titleMedium,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                        child: Text(provider.name, style: textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                       if (provider.verified) ...[
                         const SizedBox(width: 6),
@@ -61,9 +52,7 @@ class ConnectPersonRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '${provider.profession} · ${provider.jobsCompleted} jobs completed',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.textSecondary,
-                    ),
+                    style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -75,10 +64,7 @@ class ConnectPersonRow extends StatelessWidget {
                         const SizedBox(width: 10),
                         Text(
                           '${provider.distanceKm.toStringAsFixed(1)} km${provider.availableNow ? ' · Available now' : ''}',
-                          style: textTheme.bodySmall?.copyWith(
-                            color: colors.textTertiary,
-                            fontSize: 12,
-                          ),
+                          style: textTheme.bodySmall?.copyWith(color: colors.textTertiary, fontSize: 12),
                         ),
                       ],
                     ),
@@ -86,11 +72,7 @@ class ConnectPersonRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
-              Icons.chevron_right_rounded,
-              color: colors.textTertiary,
-              size: 20,
-            ),
+            Icon(Icons.chevron_right_rounded, color: colors.textTertiary, size: 20),
           ],
         ),
       ),

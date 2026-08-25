@@ -24,20 +24,12 @@ class ConnectProviderCard extends StatelessWidget {
         width: 170,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: colors.surfacePrimary,
-          borderRadius: ConnectRadius.lgRadius,
-          border: Border.all(color: colors.borderSubtle),
+          color: colors.surface,
+          borderRadius: ConnectRadius.largeRadius,
+          border: Border.all(color: colors.divider),
           boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 2,
-              offset: const Offset(0, 1),
-            ),
-            BoxShadow(
-              color: Colors.black.withOpacity(0.07),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
+            BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 2, offset: const Offset(0, 1)),
+            BoxShadow(color: Colors.black.withOpacity(0.07), blurRadius: 24, offset: const Offset(0, 8)),
           ],
         ),
         child: Column(
@@ -49,11 +41,10 @@ class ConnectProviderCard extends StatelessWidget {
               child: Image.network(
                 provider.imageUrl,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
-                    Container(color: colors.bgTertiary),
+                errorBuilder: (_, __, ___) => Container(color: colors.surfaceMuted),
                 loadingBuilder: (context, child, progress) {
                   if (progress == null) return child;
-                  return Container(color: colors.bgTertiary);
+                  return Container(color: colors.surfaceMuted);
                 },
               ),
             ),
@@ -62,19 +53,9 @@ class ConnectProviderCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    provider.name,
-                    style: textTheme.titleMedium,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  Text(provider.name, style: textTheme.titleMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 2),
-                  Text(
-                    provider.profession,
-                    style: textTheme.bodySmall,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  Text(provider.profession, style: textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 6),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -82,10 +63,7 @@ class ConnectProviderCard extends StatelessWidget {
                       ConnectRating(value: provider.rating),
                       Text(
                         '${provider.distanceKm.toStringAsFixed(1)} km',
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colors.textTertiary,
-                          fontSize: 12,
-                        ),
+                        style: textTheme.bodySmall?.copyWith(color: colors.textTertiary, fontSize: 12),
                       ),
                     ],
                   ),

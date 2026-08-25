@@ -34,20 +34,13 @@ class ConnectEmptyState extends StatelessWidget {
           Container(
             width: 56,
             height: 56,
-            decoration: BoxDecoration(
-              color: colors.brandPrimarySubtle,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: colors.brandPrimary, size: 26),
+            decoration: BoxDecoration(color: colors.mintSurface, shape: BoxShape.circle),
+            child: Icon(icon, color: colors.primary, size: 26),
           ),
           const SizedBox(height: 16),
           Text(title, style: textTheme.titleLarge, textAlign: TextAlign.center),
           const SizedBox(height: 6),
-          Text(
-            message,
-            style: textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
-            textAlign: TextAlign.center,
-          ),
+          Text(message, style: textTheme.bodyMedium?.copyWith(color: colors.textSecondary), textAlign: TextAlign.center),
           if (actionLabel != null) ...[
             const SizedBox(height: 20),
             ConnectButton(

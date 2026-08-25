@@ -39,8 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _validateEmail(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return 'Enter your email';
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v))
-      return 'Enter a valid email';
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v)) return 'Enter a valid email';
     return null;
   }
 
@@ -75,7 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: colors.bgPrimary,
+      backgroundColor: colors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 36, 24, 24),
@@ -90,9 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 10),
                 Text(
                   'Find useful people, services and opportunities near you.',
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: colors.textSecondary,
-                  ),
+                  style: textTheme.bodyLarge?.copyWith(color: colors.textSecondary),
                 ),
                 const SizedBox(height: 32),
                 ConnectTextField(
@@ -122,10 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 8),
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
                       color: colors.error.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(10),
@@ -137,39 +131,25 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ],
                 const SizedBox(height: 16),
-                ConnectButton(
-                  label: 'Log in',
-                  onPressed: _handleLogin,
-                  loading: _loading,
-                ),
+                ConnectButton(label: 'Log in', onPressed: _handleLogin, loading: _loading),
                 const SizedBox(height: 26),
-                Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'New to Connect? ',
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colors.textSecondary,
-                          fontSize: 13.5,
-                        ),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    Text(
+                      'New to Connect? ',
+                      style: textTheme.bodyMedium?.copyWith(color: colors.textSecondary, fontSize: 13.5),
+                    ),
+                    GestureDetector(
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const SignupScreen()),
                       ),
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const SignupScreen(),
-                          ),
-                        ),
-                        child: Text(
-                          'Create an account',
-                          style: textTheme.labelLarge?.copyWith(
-                            color: colors.brandPrimary,
-                            fontSize: 13.5,
-                          ),
-                        ),
+                      child: Text(
+                        'Create an account',
+                        style: textTheme.labelLarge?.copyWith(color: colors.primary, fontSize: 13.5),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -204,11 +184,8 @@ class _HeroAvatars extends StatelessWidget {
               height: 44,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: colors.bgPrimary, width: 3),
-                image: DecorationImage(
-                  image: NetworkImage(_images[i]),
-                  fit: BoxFit.cover,
-                ),
+                border: Border.all(color: colors.background, width: 3),
+                image: DecorationImage(image: NetworkImage(_images[i]), fit: BoxFit.cover),
               ),
             ),
           );

@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import '../theme/connect_colors.dart';
 import '../theme/connect_radius.dart';
 
-/// Connect's button hierarchy. Prefer [primary] for the one obvious
-/// primary action on a screen; [secondary] for supporting actions;
-/// [text] for the lowest-emphasis action; [destructive] for
+/// Connect's button hierarchy: [primary] (Fresh Green fill, white
+/// text) for the one obvious primary action on a screen; [secondary]
+/// (Soft Mint fill) for supporting actions; [outlined] (white fill,
+/// subtle border) for lower-emphasis actions that still need a visible
+/// boundary; [text] for the lowest-emphasis action; [destructive] for
 /// irreversible or dangerous actions.
-enum ConnectButtonVariant { primary, secondary, text, destructive }
+enum ConnectButtonVariant { primary, secondary, outlined, text, destructive }
 
 /// A pressable button with Connect's press-scale micro-interaction,
 /// loading state, and disabled state built in.
@@ -45,19 +47,25 @@ class _ConnectButtonState extends State<ConnectButton> {
 
     Color bg;
     Color fg;
+    Border? border;
 
     switch (widget.variant) {
       case ConnectButtonVariant.primary:
-        bg = colors.brandPrimary;
+        bg = colors.primary;
         fg = colors.textInverse;
         break;
       case ConnectButtonVariant.secondary:
-        bg = colors.brandPrimarySubtle;
-        fg = colors.brandPrimary;
+        bg = colors.mint;
+        fg = colors.primaryDark;
+        break;
+      case ConnectButtonVariant.outlined:
+        bg = colors.surface;
+        fg = colors.primary;
+        border = Border.all(color: colors.border);
         break;
       case ConnectButtonVariant.text:
         bg = Colors.transparent;
-        fg = colors.brandPrimary;
+        fg = colors.primary;
         break;
       case ConnectButtonVariant.destructive:
         bg = colors.error;
@@ -66,10 +74,11 @@ class _ConnectButtonState extends State<ConnectButton> {
     }
 
     if (_disabled && !widget.loading) {
-      bg = widget.variant == ConnectButtonVariant.text
+      bg = (widget.variant == ConnectButtonVariant.text)
           ? Colors.transparent
-          : colors.borderSubtle;
-      fg = colors.textDisabled;
+          : (widget.variant == ConnectButtonVariant.outlined ? colors.surface : colors.divider);
+      fg = colors.textTertiary;
+      if (widget.variant == ConnectButtonVariant.outlined) border = Border.all(color: colors.border);
     }
 
     final child = widget.loading
@@ -107,10 +116,7 @@ class _ConnectButtonState extends State<ConnectButton> {
         child: Container(
           width: widget.expand ? double.infinity : null,
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: ConnectRadius.mdRadius,
-          ),
+          decoration: BoxDecoration(color: bg, borderRadius: ConnectRadius.mediumRadius, border: border),
           alignment: Alignment.center,
           child: child,
         ),

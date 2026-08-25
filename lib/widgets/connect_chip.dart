@@ -24,9 +24,9 @@ class ConnectChip extends StatelessWidget {
     final colors = Theme.of(context).extension<ConnectColors>()!;
     final textTheme = Theme.of(context).textTheme;
 
-    final bg = selected ? colors.brandPrimary : colors.surfacePrimary;
+    final bg = selected ? colors.primary : colors.surface;
     final fg = selected ? colors.textInverse : colors.textSecondary;
-    final borderColor = selected ? colors.brandPrimary : colors.borderDefault;
+    final borderColor = selected ? colors.primary : colors.border;
 
     return GestureDetector(
       onTap: onTap,
@@ -45,10 +45,7 @@ class ConnectChip extends StatelessWidget {
               Icon(icon, size: 14, color: fg),
               const SizedBox(width: 6),
             ],
-            Text(
-              label,
-              style: textTheme.labelLarge?.copyWith(color: fg, fontSize: 13),
-            ),
+            Text(label, style: textTheme.labelLarge?.copyWith(color: fg, fontSize: 13)),
           ],
         ),
       ),

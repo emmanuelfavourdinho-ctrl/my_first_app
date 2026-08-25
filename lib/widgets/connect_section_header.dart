@@ -27,10 +27,7 @@ class ConnectSectionHeader extends StatelessWidget {
               onTap: onSeeAll,
               child: Text(
                 'See all',
-                style: textTheme.labelMedium?.copyWith(
-                  color: colors.brandPrimary,
-                  fontSize: 12.5,
-                ),
+                style: textTheme.labelMedium?.copyWith(color: colors.primary, fontSize: 12.5),
               ),
             ),
         ],

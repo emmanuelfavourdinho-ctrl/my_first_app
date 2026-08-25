@@ -4,11 +4,9 @@ import 'connect_colors.dart';
 import 'connect_radius.dart';
 import 'connect_typography.dart';
 
-/// Builds Connect's light and dark [ThemeData].
-///
-/// This is the single place that wires the token files (colors,
-/// typography, radius) into a Flutter [ThemeData] — screens and
-/// widgets should never construct colors or text styles ad hoc.
+/// Builds Connect's light and dark [ThemeData] from the token files.
+/// Screens and widgets should never construct colors or text styles
+/// ad hoc — always through [ConnectColors] / [ConnectTypography].
 class ConnectTheme {
   ConnectTheme._();
 
@@ -19,37 +17,36 @@ class ConnectTheme {
   static ThemeData _build(ConnectColors colors, Brightness brightness) {
     final textTheme = ConnectTypography.buildTextTheme(colors);
 
-    final colorScheme =
-        ColorScheme.fromSeed(
-          seedColor: colors.brandPrimary,
-          brightness: brightness,
-        ).copyWith(
-          primary: colors.brandPrimary,
-          onPrimary: colors.textInverse,
-          secondary: colors.accent,
-          onSecondary: colors.textInverse,
-          error: colors.error,
-          onError: colors.textInverse,
-          surface: colors.surfacePrimary,
-          onSurface: colors.textPrimary,
-        );
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: colors.primary,
+      brightness: brightness,
+    ).copyWith(
+      primary: colors.primary,
+      onPrimary: colors.textInverse,
+      secondary: colors.mint,
+      onSecondary: colors.primaryDark,
+      error: colors.error,
+      onError: colors.textInverse,
+      surface: colors.surface,
+      onSurface: colors.textPrimary,
+    );
 
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      scaffoldBackgroundColor: colors.bgPrimary,
-      canvasColor: colors.bgPrimary,
+      scaffoldBackgroundColor: colors.background,
+      canvasColor: colors.background,
       colorScheme: colorScheme,
       textTheme: textTheme,
       extensions: [colors],
       splashFactory: InkRipple.splashFactory,
       dividerTheme: DividerThemeData(
-        color: colors.borderSubtle,
+        color: colors.divider,
         thickness: 1,
         space: 1,
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: colors.bgPrimary,
+        backgroundColor: colors.background,
         foregroundColor: colors.textPrimary,
         elevation: 0,
         surfaceTintColor: Colors.transparent,
@@ -57,31 +54,29 @@ class ConnectTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colors.surfaceSecondary,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 14,
-        ),
+        fillColor: colors.surfaceMuted,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         hintStyle: textTheme.bodyLarge?.copyWith(color: colors.textTertiary),
         border: OutlineInputBorder(
-          borderRadius: ConnectRadius.mdRadius,
-          borderSide: BorderSide(color: colors.borderDefault),
+          borderRadius: ConnectRadius.mediumRadius,
+          borderSide: BorderSide(color: colors.border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: ConnectRadius.mdRadius,
-          borderSide: BorderSide(color: colors.borderDefault),
+          borderRadius: ConnectRadius.mediumRadius,
+          borderSide: BorderSide(color: colors.border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: ConnectRadius.mdRadius,
-          borderSide: BorderSide(color: colors.brandPrimary, width: 1.5),
+          borderRadius: ConnectRadius.mediumRadius,
+          borderSide: BorderSide(color: colors.primary, width: 1.5),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: colors.brandPrimary,
+          foregroundColor: colors.primary,
           textStyle: textTheme.labelLarge,
         ),
       ),
+      drawerTheme: DrawerThemeData(backgroundColor: colors.surface),
       iconTheme: IconThemeData(color: colors.textPrimary),
     );
   }

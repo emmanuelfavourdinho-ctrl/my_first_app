@@ -16,22 +16,13 @@ class ConnectVerifiedBadge extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.only(left: 6, right: 8, top: 3, bottom: 3),
-      decoration: BoxDecoration(
-        color: colors.accentSoft,
-        borderRadius: ConnectRadius.pillRadius,
-      ),
+      decoration: BoxDecoration(color: colors.mint, borderRadius: ConnectRadius.pillRadius),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.verified_rounded, size: 12, color: colors.accent),
+          Icon(Icons.verified_rounded, size: 12, color: colors.primary),
           const SizedBox(width: 3),
-          Text(
-            'Verified',
-            style: textTheme.labelSmall?.copyWith(
-              color: colors.accent,
-              fontSize: 11,
-            ),
-          ),
+          Text('Verified', style: textTheme.labelSmall?.copyWith(color: colors.primary, fontSize: 11)),
         ],
       ),
     );

@@ -15,6 +15,8 @@ class ConnectTextField extends StatelessWidget {
     this.keyboardType,
     this.suffix,
     this.validator,
+    this.maxLines = 1,
+    this.onChanged,
   });
 
   final String? label;
@@ -24,6 +26,8 @@ class ConnectTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final Widget? suffix;
   final FormFieldValidator<String>? validator;
+  final int maxLines;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +46,9 @@ class ConnectTextField extends StatelessWidget {
           obscureText: obscureText,
           keyboardType: keyboardType,
           validator: validator,
-          style: textTheme.bodyLarge?.copyWith(
-            fontSize: 15,
-            color: colors.textPrimary,
-          ),
+          maxLines: obscureText ? 1 : maxLines,
+          onChanged: onChanged,
+          style: textTheme.bodyLarge?.copyWith(fontSize: 15, color: colors.textPrimary),
           decoration: InputDecoration(hintText: hint, suffixIcon: suffix),
         ),
       ],

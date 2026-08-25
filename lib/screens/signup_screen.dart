@@ -46,8 +46,7 @@ class _SignupScreenState extends State<SignupScreen> {
   String? _validateEmail(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return 'Enter your email';
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v))
-      return 'Enter a valid email';
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v)) return 'Enter a valid email';
     return null;
   }
 
@@ -83,7 +82,7 @@ class _SignupScreenState extends State<SignupScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: colors.bgPrimary,
+      backgroundColor: colors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
@@ -94,10 +93,7 @@ class _SignupScreenState extends State<SignupScreen> {
               children: [
                 IconButton(
                   onPressed: () => Navigator.of(context).maybePop(),
-                  icon: Icon(
-                    Icons.arrow_back_rounded,
-                    color: colors.textPrimary,
-                  ),
+                  icon: Icon(Icons.arrow_back_rounded, color: colors.textPrimary),
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                 ),
@@ -106,9 +102,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 10),
                 Text(
                   'Create your account to start discovering people, services and opportunities near you.',
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: colors.textSecondary,
-                  ),
+                  style: textTheme.bodyLarge?.copyWith(color: colors.textSecondary),
                 ),
                 const SizedBox(height: 30),
                 ConnectTextField(
@@ -136,19 +130,13 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(height: 18),
                 Text(
                   'By creating an account, you agree to Connect\'s Terms of Service and Privacy Policy.',
-                  style: textTheme.bodySmall?.copyWith(
-                    color: colors.textTertiary,
-                    fontSize: 12,
-                  ),
+                  style: textTheme.bodySmall?.copyWith(color: colors.textTertiary, fontSize: 12),
                 ),
                 if (_errorMessage != null) ...[
                   const SizedBox(height: 12),
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 10,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
                       color: colors.error.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(10),
@@ -160,35 +148,23 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                 ],
                 const SizedBox(height: 18),
-                ConnectButton(
-                  label: 'Create account',
-                  onPressed: _handleSignup,
-                  loading: _loading,
-                ),
+                ConnectButton(label: 'Create account', onPressed: _handleSignup, loading: _loading),
                 const SizedBox(height: 26),
-                Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Already have an account? ',
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colors.textSecondary,
-                          fontSize: 13.5,
-                        ),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    Text(
+                      'Already have an account? ',
+                      style: textTheme.bodyMedium?.copyWith(color: colors.textSecondary, fontSize: 13.5),
+                    ),
+                    GestureDetector(
+                      onTap: () => Navigator.of(context).maybePop(),
+                      child: Text(
+                        'Log in',
+                        style: textTheme.labelLarge?.copyWith(color: colors.primary, fontSize: 13.5),
                       ),
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).maybePop(),
-                        child: Text(
-                          'Log in',
-                          style: textTheme.labelLarge?.copyWith(
-                            color: colors.brandPrimary,
-                            fontSize: 13.5,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             ),

@@ -6,12 +6,7 @@ import '../theme/connect_colors.dart';
 /// Use to build skeletons that mirror the real layout — never a
 /// generic spinner for list content.
 class ConnectSkeleton extends StatefulWidget {
-  const ConnectSkeleton({
-    super.key,
-    required this.width,
-    required this.height,
-    this.borderRadius = 8,
-  });
+  const ConnectSkeleton({super.key, required this.width, required this.height, this.borderRadius = 8});
 
   final double width;
   final double height;
@@ -21,17 +16,13 @@ class ConnectSkeleton extends StatefulWidget {
   State<ConnectSkeleton> createState() => _ConnectSkeletonState();
 }
 
-class _ConnectSkeletonState extends State<ConnectSkeleton>
-    with SingleTickerProviderStateMixin {
+class _ConnectSkeletonState extends State<ConnectSkeleton> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    )..repeat();
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat();
   }
 
   @override
@@ -52,21 +43,13 @@ class _ConnectSkeletonState extends State<ConnectSkeleton>
           child: ShaderMask(
             shaderCallback: (rect) {
               return LinearGradient(
-                colors: [
-                  colors.borderSubtle,
-                  colors.bgTertiary,
-                  colors.borderSubtle,
-                ],
+                colors: [colors.divider, colors.surfaceMuted, colors.divider],
                 stops: const [0.25, 0.5, 0.75],
                 begin: Alignment(-1 + 4 * t, 0),
                 end: Alignment(1 + 4 * t, 0),
               ).createShader(rect);
             },
-            child: Container(
-              width: widget.width,
-              height: widget.height,
-              color: Colors.white,
-            ),
+            child: Container(width: widget.width, height: widget.height, color: Colors.white),
           ),
         );
       },

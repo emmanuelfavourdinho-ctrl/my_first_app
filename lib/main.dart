@@ -1,10 +1,13 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:my_first_app/screens/auth_gate.dart';
 
-import 'screens/login_screen.dart';
+import 'firebase_options.dart';
+import 'screens/auth_gate.dart';
 import 'theme/connect_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const ConnectApp());
 }
 
@@ -12,7 +15,8 @@ void main() {
 ///
 /// Wires up the Connect design system (see `theme/`) as the app's
 /// Material theme, in both light and dark mode, and starts the user
-/// on the Login screen.
+/// at [AuthGate], which shows Login, profile setup, or the signed-in
+/// app shell depending on Firebase auth state.
 class ConnectApp extends StatelessWidget {
   const ConnectApp({super.key});
 
